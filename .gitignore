@@ -1,0 +1,28 @@
+# Generated files
+trades.csv
+*.duckdb.wal
+
+# Large data files (not for git)
+pumpfun_trades_part2.jsonl
+pumpfun_trades_part3.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+TEST_PLAN.md
+test_eval.py
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+test.jsonl
+real.jsonl
