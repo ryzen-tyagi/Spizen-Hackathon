@@ -108,3 +108,4 @@ Your algorithm is scored by **Total Profit in SOL**.
 | `trades.duckdb` | Pre-built database (200K trades, 7,953 tokens) |
 
 Good luck!
+# Spizen-Hackathon
