@@ -327,8 +327,7 @@ def main():
     )
     parser.add_argument(
         "--input", "-i",
-        required=True,
-        help="Path to JSONL file with trade data"
+        help="Path to JSONL file with trade data (optional if database exists)"
     )
     parser.add_argument(
         "--db",
@@ -354,10 +353,14 @@ def main():
 
     args = parser.parse_args()
 
-    # Validate input file exists
-    if not Path(args.input).exists():
-        print(f"Error: Input file not found: {args.input}", file=sys.stderr)
-        sys.exit(1)
+    # Validate: need either existing database or input file
+    if not Path(args.db).exists():
+        if not args.input:
+            print("Error: No database found. Provide --input to create one.", file=sys.stderr)
+            sys.exit(1)
+        if not Path(args.input).exists():
+            print(f"Error: Input file not found: {args.input}", file=sys.stderr)
+            sys.exit(1)
 
     # Force reload if requested
     if args.reload and Path(args.db).exists():

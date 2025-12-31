@@ -8,8 +8,8 @@ Build a trading algorithm that maximizes profit on historical Pumpfun token trad
 # Install dependencies
 pip install -r requirements.txt
 
-# Run evaluation
-python eval.py --input pumpfun_trades_part1.jsonl
+# Run evaluation (uses pre-built trades.duckdb)
+python eval.py --db trades.duckdb
 ```
 
 ## How It Works
@@ -61,17 +61,11 @@ Each `trade` dict contains:
 ## Running the Evaluation
 
 ```bash
-# Using JSONL (builds database on first run)
-python eval.py --input pumpfun_trades_part1.jsonl
-
-# Using pre-built database (faster)
-python eval.py --input pumpfun_trades_part1.jsonl --db trades.duckdb
+# Using pre-built database (recommended)
+python eval.py --db trades.duckdb
 
 # With more workers for parallel processing
-python eval.py --input pumpfun_trades_part1.jsonl --workers 8
-
-# Force rebuild database
-python eval.py --input pumpfun_trades_part1.jsonl --reload
+python eval.py --db trades.duckdb --workers 8
 ```
 
 ## Output
@@ -119,7 +113,6 @@ Your algorithm is scored by **Total Profit in SOL**.
 | `algo.py` | Your trading algorithm (EDIT THIS) |
 | `eval.py` | Evaluation engine (DO NOT EDIT) |
 | `requirements.txt` | Python dependencies |
-| `pumpfun_trades_part1.jsonl` | Test dataset (10K trades) |
-| `trades.duckdb` | Pre-built database for fast loading |
+| `trades.duckdb` | Pre-built database (200K trades, 7,953 tokens) |
 
 Good luck!
