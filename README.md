@@ -98,14 +98,6 @@ Trades excluded (no exit within 1500 slots): 326
 
 Your algorithm is scored by **Total Profit in SOL**.
 
-## Tips
-
-- Study the AMM price formula: `tokens_out = v_token * sol_in / (v_sol + sol_in)`
-- Look for patterns in successful vs unsuccessful trades
-- Consider trade volume, price momentum, reserve ratios
-- Remember: positions auto-exit after 1500 slots - time your entries well
-- Use the `state` dict to track token-specific patterns
-
 ## Files
 
 | File | Description |
